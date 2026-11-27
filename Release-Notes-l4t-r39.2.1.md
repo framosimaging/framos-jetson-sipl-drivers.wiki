@@ -55,6 +55,7 @@ The `IMX900` and `IMX900_BIN2X2_MONO` configs use J5.
 
 ## Known limitations and issues
 
+- Current NITO file is not final, it will be updated to new version soon.
 - The 1920x1080 crop and 1/2 subsampling modes (colour and mono) are not available yet. They will come in a future release.
 - Binning runs at up to 160 fps. The sensor and link reach 250 fps with RAW output only,
   but the ISP drops frames above about 150 fps.

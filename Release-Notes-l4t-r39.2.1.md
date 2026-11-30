@@ -29,6 +29,20 @@
 **-** supported on sensor but not implemented in driver &nbsp;·&nbsp;
 **/** not supported on sensor
 
+## ISP tuning (NITO file)
+
+The IMX900 NITO file contains these tuned ISP blocks for lens M12-L102B:
+
+| ISP block                     | Tuned |
+|-------------------------------|:-----:|
+| Lens shading correction (LSC) |   +   |
+| Colour correction (CC)        |   +   |
+| Optical black (OB)            |   +   |
+| Auto white balance (AWB)      |   +   |
+| Auto exposure (AE)            |   +   |
+| Gamma / tone                  |   +   |
+| Saturation                    |   +   |
+
 ## Implemented resolutions and frame rates
 
 ### IMX900
@@ -55,7 +69,6 @@ The `IMX900` and `IMX900_BIN2X2_MONO` configs use J5.
 
 ## Known limitations and issues
 
-- Current NITO file is not final; it will be updated to new version soon.
 - Because of current SIPL limitations, the 1920x1080 crop and 1/2 subsampling modes (colour and mono) are not available yet. Because of other limitations, the drivers for the other FSM:GO sensors (IMX662, IMX676, IMX678/IMX838) are not available yet either. They will be available in future releases.
 - Binning runs at up to 160 fps. The sensor and link reach 250 fps with RAW output only,
   but the ISP drops frames above about 150 fps.

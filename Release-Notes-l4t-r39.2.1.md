@@ -43,6 +43,8 @@ The IMX900 NITO file contains these tuned ISP blocks for lens M12-L102B:
 | Gamma / tone                  |   +   |
 | Saturation                    |   +   |
 
+Note: mono nito file is not tuned.
+
 ## Implemented resolutions and frame rates
 
 ### IMX900

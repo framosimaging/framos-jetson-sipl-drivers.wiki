@@ -5,6 +5,13 @@ List the configs with `sudo nvsipl_query -l`. For the modes, see the
 
 ## nvsipl_camera
 
+`nvsipl_camera` is NVIDIA's sample application for SIPL. It ships with the SIPL sources
+(`sipl/samples/camera/`), installs to `/usr/sbin/`, and captures, processes and displays
+both CoE and GMSL cameras. It is the quickest way to check that a camera streams. For all
+options, run `nvsipl_camera -h` or see
+[nvsipl_camera](https://docs.nvidia.com/jetson/archives/r39.2.1/DeveloperGuide/SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-App-Development-Guide.html#nvsipl-camera)
+in the NVIDIA SIPL App Development Guide.
+
 ```bash
 sudo nvsipl_camera -c IMX900 -H -R -s -r 15                  # stream 15 s, print FPS every 2 s
 sudo nvsipl_camera -c IMX900 -H -s -r 15 --egl-display       # on-screen preview
@@ -50,8 +57,12 @@ Use the resolution of the config, for example `1024x720` for `IMX900_BIN2X2_MONO
 
 ## GStreamer
 
-The `nvsiplsrc` element creates one source pad per camera: `cam.src_0`, `cam.src_1`, and
-so on.
+`nvsiplsrc` is NVIDIA's GStreamer source element for SIPL cameras on Jetson Thor, for
+both CoE and GMSL. It creates one source pad per camera: `cam.src_0`, `cam.src_1`, and
+so on. For more pipelines with NVIDIA's hardware-accelerated elements (conversion,
+display, encoding), see
+[Camera Capture Using nvsiplsrc](https://docs.nvidia.com/jetson/archives/r39.2.1/DeveloperGuide/SD/Multimedia/AcceleratedGstreamer.html#camera-capture-using-nvsiplsrc-coe-and-gmsl)
+in the NVIDIA Accelerated GStreamer guide.
 
 ```bash
 # Display
@@ -76,7 +87,9 @@ sudo -E gst-launch-1.0 -e nvsiplsrc config-name=IMX900 num-buffers=200 name=cam 
 ## Holoviz
 
 [NVIDIA Holoscan](https://docs.nvidia.com/holoscan/) is an SDK for low-latency,
-GPU-accelerated sensor processing pipelines; Holoviz is its visualizer.
+GPU-accelerated sensor processing pipelines. Holoviz is its visualizer, see
+[Visualization](https://docs.nvidia.com/holoscan/sdk-user-guide/modules/visualization)
+in the Holoscan SDK documentation.
 
 The `sipl_player` example from
 [Holoscan Sensor Bridge](https://github.com/nvidia-holoscan/holoscan-sensor-bridge) (HSB)
